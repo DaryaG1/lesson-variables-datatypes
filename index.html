@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переменные и типы данных | Roblox Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f1a;--surface:#1a1a2e;--surface2:#16213e;--accent:#e03c28;--accent2:#00b4d8;--text:#f0f0f0;--text-dim:#9090a0;--success:#4caf50;--error:#f44336;--border:#2a2a4a;--progress:#e03c28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;padding:1.2rem;max-width:860px;margin:0 auto;padding-top:2rem}
+h1{font-size:2rem;font-weight:900;margin-bottom:0.3rem}
+h2{font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.subtitle{color:var(--text-dim);font-size:1rem;margin-bottom:1.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}
+.check-btn{background:var(--accent);color:white;border:none;border-radius:8px;padding:0.6rem 1.4rem;font-size:1rem;font-weight:700;cursor:pointer;margin-top:0.8rem;transition:opacity 0.2s;font-family:'Nunito',sans-serif}
+.check-btn:hover{opacity:0.85}
+.check-btn.small{padding:0.4rem 1rem;font-size:0.9rem}
+.result-msg{margin-top:0.5rem;font-weight:600;min-height:1.4em}
+.result-msg.success{color:var(--success)}
+.result-msg.error{color:var(--error)}
+textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0.8rem;font-family:'Courier New',monospace;font-size:0.9rem;resize:vertical;margin-top:0.5rem}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:0.9rem;color:#a8d8a8;line-height:1.6}
+.option-label{display:flex;align-items:center;gap:0.6rem;padding:0.5rem;border-radius:8px;cursor:pointer;transition:background 0.15s}
+.option-label:hover{background:var(--surface2)}
+.lang-toggle{display:flex;gap:0.5rem;justify-content:flex-end;margin-bottom:1rem}
+.lang-btn{background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.8rem;cursor:pointer;font-weight:700;font-family:'Nunito',sans-serif}
+.lang-btn.active{background:var(--accent2);color:#000;border-color:var(--accent2)}
+.concepts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem}
+.concepts li{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:0.4rem 0.9rem;font-size:0.9rem}
+.copy-btn{position:absolute;top:0.5rem;right:0.5rem;background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);border-radius:6px;padding:0.2rem 0.6rem;font-size:0.8rem;cursor:pointer;font-family:'Nunito',sans-serif}
+.script-block{margin-bottom:1.2rem}
+.script-label{font-weight:700;color:var(--accent2);margin-bottom:0.4rem;font-size:0.95rem}
+.broken-code{background:var(--bg);border:2px dashed var(--error);border-radius:8px;padding:1rem;overflow-x:auto;font-size:0.9rem;color:#ff9999;font-family:'Courier New',monospace;line-height:1.6;margin-bottom:0.8rem}
+.quiz-question{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.quiz-question:last-of-type{border-bottom:none;margin-bottom:0}
+.q-text{font-weight:700;margin-bottom:0.6rem;font-size:1rem}
+.options{display:flex;flex-direction:column;gap:0.2rem}
+#progress-bar-wrap{position:fixed;top:0;left:0;width:100%;height:6px;background:var(--border);z-index:999}
+#progress-bar{height:100%;width:0%;background:var(--progress);transition:width 0.4s}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.5rem}
+.type-badge{display:inline-block;border-radius:6px;padding:0.15rem 0.5rem;font-size:0.8rem;font-weight:700;margin-right:0.3rem}
+.badge-string{background:#2d4a2d;color:#7dff7d}
+.badge-number{background:#2d2d5a;color:#9999ff}
+.badge-bool{background:#4a2d2d;color:#ff9999}
+.badge-table{background:#4a3d00;color:#ffd700}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:600px){body{padding:0.8rem;padding-top:2rem}.card{padding:1rem}#secret-word{font-size:2rem}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- HEADER -->
+<div style="margin-bottom:1.5rem">
+  <div style="font-size:2.5rem;margin-bottom:0.3rem">🧱</div>
+  <h1 data-ru="Переменные и типы данных" data-en="Variables & Data Types"></h1>
+  <p class="subtitle" data-ru="Roblox Studio · Luau · Урок по основам программирования" data-en="Roblox Studio · Luau · Programming Basics Lesson"></p>
+</div>
+
+<!-- CHEATSHEET -->
+<section class="card">
+  <h2 data-ru="📋 Шпаргалка" data-en="📋 Cheatsheet"></h2>
+  <ul class="concepts">
+    <li data-ru="📦 Переменная — контейнер для хранения данных" data-en="📦 Variable — a container for storing data"></li>
+    <li data-ru='🔤 string — текст в кавычках: "Привет"' data-en='🔤 string — text in quotes: "Hello"'></li>
+    <li data-ru="🔢 number — число: 42, 3.14" data-en="🔢 number — number: 42, 3.14"></li>
+    <li data-ru="✅ boolean — true или false" data-en="✅ boolean — true or false"></li>
+    <li data-ru="📋 table — список значений: {1, 2, 3}" data-en="📋 table — list of values: {1, 2, 3}"></li>
+    <li data-ru="🔑 local — объявление переменной" data-en="🔑 local — variable declaration"></li>
+    <li data-ru="🖨️ print() — вывод значения в консоль" data-en="🖨️ print() — output value to console"></li>
+    <li data-ru="🔗 .. — соединение строк (конкатенация)" data-en="🔗 .. — string concatenation"></li>
+  </ul>
+
+  <div style="margin-top:1.2rem;background:var(--bg);border-radius:10px;padding:1rem;border:1px solid var(--border)">
+    <p style="font-weight:700;color:var(--accent2);margin-bottom:0.6rem" data-ru="Синтаксис объявления:" data-en="Declaration syntax:"></p>
+    <pre style="margin:0;border:none;padding:0;background:transparent"><code style="color:#a8d8a8">local <span style="color:#ffd700">имяПеременной</span> = <span style="color:#ff9999">значение</span>
+
+<span class="ru" style="color:var(--text-dim)">-- Примеры типов:</span><span class="en" style="color:var(--text-dim);display:none">-- Type examples:</span>
+local name = <span style="color:#7dff7d">"Alex"</span>       <span style="color:var(--text-dim)">-- string</span>
+local score = <span style="color:#9999ff">100</span>        <span style="color:var(--text-dim)">-- number</span>
+local isAlive = <span style="color:#ff9999">true</span>    <span style="color:var(--text-dim)">-- boolean</span>
+local items = <span style="color:#ffd700">{}</span>        <span style="color:var(--text-dim)">-- table</span></code></pre>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="card">
+  <h2 data-ru="💾 Скрипты урока" data-en="💾 Lesson Scripts"></h2>
+
+  <div class="script-block">
+    <div class="script-label" data-ru="📝 Скрипт 1 — Объявление переменных всех типов" data-en="📝 Script 1 — Declaring variables of all types"></div>
+    <div style="position:relative">
+      <pre><code>-- Переменные всех типов данных
+local playerName = "Alex"        -- string (текст)
+local playerScore = 0            -- number (число)
+local isGameOver = false         -- boolean (логический)
+local inventory = {"меч", "щит", "зелье"}  -- table (список)
+
+print("Игрок: " .. playerName)
+print("Очки: " .. playerScore)
+print("Игра окончена: " .. tostring(isGameOver))
+print("Предметы: " .. #inventory .. " шт.")</code></pre>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label" data-ru="📝 Скрипт 2 — Работа со списком (table)" data-en="📝 Script 2 — Working with a table (list)"></div>
+    <div style="position:relative">
+      <pre><code>-- Создаём список врагов
+local enemies = {"Зомби", "Скелет", "Дракон"}
+
+-- Получаем первый элемент (индекс с 1!)
+local firstEnemy = enemies[1]
+print("Первый враг: " .. firstEnemy)
+
+-- Добавляем врага в конец списка
+table.insert(enemies, "Босс")
+print("Врагов всего: " .. #enemies)</code></pre>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label" data-ru="📝 Скрипт 3 — Изменение переменных и условие" data-en="📝 Script 3 — Changing variables and condition"></div>
+    <div style="position:relative">
+      <pre><code>local health = 100         -- number
+local isAlive = true       -- boolean
+
+-- Уменьшаем здоровье
+health = health - 30
+print("Здоровье: " .. health)
+
+-- Проверяем состояние
+if health <= 0 then
+    isAlive = false
+end
+
+print("Жив: " .. tostring(isAlive))</code></pre>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- TASK 1 -->
+<section class="card" id="task1">
+  <h2 data-ru="🔧 Задание 1: Исправь код" data-en="🔧 Task 1: Fix the code"></h2>
+  <p style="margin-bottom:0.8rem;color:var(--text-dim)" data-ru="В коде ниже есть 3 ошибки. Найди их и перепиши код правильно:" data-en="The code below has 3 mistakes. Find them and rewrite the code correctly:"></p>
+  <div class="broken-code">-- ОШИБКИ: неправильные типы данных!
+local playerName = 42             -- должен быть текст "Alex"
+local score = "100"               -- должно быть число 100
+local isWinner = "true"           -- должен быть boolean true
+local prizes = "золото, алмаз"   -- должен быть table {"золото", "алмаз"}
+
+print("Победитель: " .. playerName)
+print("Очки: " .. score)
+print("Выиграл: " .. tostring(isWinner))
+print("Призов: " .. #prizes)</div>
+  <textarea id="task1-input" rows="9"
+    data-placeholder-ru="Напиши исправленный код здесь..."
+    data-placeholder-en="Write the corrected code here..."></textarea>
+  <br>
+  <button class="check-btn" onclick="checkTask1()"><span data-ru="Проверить" data-en="Check"></span></button>
+  <div id="task1-result" class="result-msg"></div>
+</section>
+
+<!-- TASK 2 -->
+<section class="card" id="task2">
+  <h2 data-ru="✍️ Задание 2: Напиши код" data-en="✍️ Task 2: Write code"></h2>
+  <p id="task2-prompt" data-ru='Создай персонажа Roblox. Объяви 4 переменные: имя (string "Hero"), уровень (number 1), жив ли (boolean true), и инвентарь (table с 2 предметами). Выведи все значения через print().' data-en='Create a Roblox character. Declare 4 variables: name (string "Hero"), level (number 1), is alive (boolean true), and inventory (table with 2 items). Print all values using print().'></p>
+  <textarea id="task2-input" rows="9"
+    data-placeholder-ru="Напиши свой код здесь..."
+    data-placeholder-en="Write your code here..."></textarea>
+  <br>
+  <button class="check-btn" onclick="checkTask2()"><span data-ru="Проверить" data-en="Check"></span></button>
+  <div id="task2-result" class="result-msg"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="card" id="quiz">
+  <h2 data-ru="❓ Тест" data-en="❓ Quiz"></h2>
+
+  <div class="quiz-question" id="q0">
+    <p class="q-text" data-ru='Какой тип данных у переменной: local x = "Roblox"?' data-en='What data type is this variable: local x = "Roblox"?'></p>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q0" value="0" data-correct="false"><span data-ru="number" data-en="number"></span></label>
+      <label class="option-label"><input type="radio" name="q0" value="1" data-correct="true"><span data-ru="string" data-en="string"></span></label>
+      <label class="option-label"><input type="radio" name="q0" value="2" data-correct="false"><span data-ru="boolean" data-en="boolean"></span></label>
+      <label class="option-label"><input type="radio" name="q0" value="3" data-correct="false"><span data-ru="table" data-en="table"></span></label>
+    </div>
+    <button class="check-btn small" onclick="checkQuiz(0)"><span data-ru="Проверить" data-en="Check"></span></button>
+    <div id="q0-result" class="result-msg"></div>
+  </div>
+
+  <div class="quiz-question" id="q1">
+    <p class="q-text" data-ru="Как правильно объявить список (table) из трёх чисел?" data-en="How do you correctly declare a table of three numbers?"></p>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q1" value="0" data-correct="false"><span data-ru='local t = "1, 2, 3"' data-en='local t = "1, 2, 3"'></span></label>
+      <label class="option-label"><input type="radio" name="q1" value="1" data-correct="false"><span data-ru="local t = (1, 2, 3)" data-en="local t = (1, 2, 3)"></span></label>
+      <label class="option-label"><input type="radio" name="q1" value="2" data-correct="true"><span data-ru="local t = {1, 2, 3}" data-en="local t = {1, 2, 3}"></span></label>
+      <label class="option-label"><input type="radio" name="q1" value="3" data-correct="false"><span data-ru="local t = [1, 2, 3]" data-en="local t = [1, 2, 3]"></span></label>
+    </div>
+    <button class="check-btn small" onclick="checkQuiz(1)"><span data-ru="Проверить" data-en="Check"></span></button>
+    <div id="q1-result" class="result-msg"></div>
+  </div>
+
+  <div class="quiz-question" id="q2">
+    <p class="q-text" data-ru="Что выведет print(tostring(true))?" data-en="What does print(tostring(true)) output?"></p>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q2" value="0" data-correct="false"><span data-ru='"true"' data-en='"true"'></span></label>
+      <label class="option-label"><input type="radio" name="q2" value="1" data-correct="false"><span data-ru="1" data-en="1"></span></label>
+      <label class="option-label"><input type="radio" name="q2" value="2" data-correct="true"><span data-ru="true" data-en="true"></span></label>
+      <label class="option-label"><input type="radio" name="q2" value="3" data-correct="false"><span data-ru="Ошибку" data-en="An error"></span></label>
+    </div>
+    <button class="check-btn small" onclick="checkQuiz(2)"><span data-ru="Проверить" data-en="Check"></span></button>
+    <div id="q2-result" class="result-msg"></div>
+  </div>
+
+  <div class="quiz-question" id="q3">
+    <p class="q-text" data-ru='Что делает оператор ".." в Luau?' data-en='What does the ".." operator do in Luau?'></p>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q3" value="0" data-correct="false"><span data-ru="Умножает числа" data-en="Multiplies numbers"></span></label>
+      <label class="option-label"><input type="radio" name="q3" value="1" data-correct="true"><span data-ru="Соединяет строки" data-en="Concatenates strings"></span></label>
+      <label class="option-label"><input type="radio" name="q3" value="2" data-correct="false"><span data-ru="Сравнивает значения" data-en="Compares values"></span></label>
+      <label class="option-label"><input type="radio" name="q3" value="3" data-correct="false"><span data-ru="Создаёт список" data-en="Creates a table"></span></label>
+    </div>
+    <button class="check-btn small" onclick="checkQuiz(3)"><span data-ru="Проверить" data-en="Check"></span></button>
+    <div id="q3-result" class="result-msg"></div>
+  </div>
+</section>
+
+<!-- SECRET WORD -->
+<section class="card" id="secret-section" style="text-align:center">
+  <h2 data-ru="🏆 Секретное слово" data-en="🏆 Secret Word"></h2>
+  <p style="color:var(--text-dim);margin-bottom:1rem" data-ru="Скажи это слово учителю, чтобы получить пятёрку!" data-en="Tell this word to your teacher to get full marks!"></p>
+  <div id="secret-word" style="font-size:3rem;font-weight:900;letter-spacing:0.2em;color:var(--accent);filter:blur(12px);transition:filter 0.8s;user-select:none;padding:1rem">TYPES</div>
+  <p id="secret-hint" data-ru="⬆️ Выполни все задания, чтобы увидеть слово!" data-en="⬆️ Complete all tasks to reveal the word!" style="color:var(--text-dim);margin-top:0.5rem"></p>
+</section>
+
+<script>
+let lang='ru';
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('[data-ru]').forEach(el=>{el.textContent=el.dataset[l];});
+  document.querySelectorAll('[data-placeholder-ru]').forEach(el=>{el.placeholder=el.dataset['placeholder'+(l==='ru'?'Ru':'En')];});
+  document.querySelectorAll('.ru,.en').forEach(el=>{el.style.display=el.classList.contains(l)?'':'none';});
+  document.getElementById('btn-ru').classList.toggle('active',l==='ru');
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+}
+setLang('ru');
+
+function copyCode(btn){
+  const code=btn.previousElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code);
+  btn.textContent='✓';
+  setTimeout(()=>btn.textContent='Copy',1500);
+}
+
+// Task 1 — fix code
+const task1Keywords=['local playername','alex','local score','= 100','local iswinner','= true','local prizes','{'];
+let task1Done=false;
+function checkTask1(){
+  const val=document.getElementById('task1-input').value.toLowerCase();
+  const missing=task1Keywords.filter(k=>!val.includes(k.toLowerCase()));
+  const res=document.getElementById('task1-result');
+  if(missing.length===0){
+    res.className='result-msg success';
+    res.dataset.ru='✅ Отлично! Все типы данных правильные.';
+    res.dataset.en='✅ Great! All data types are correct.';
+    res.textContent=res.dataset[lang];
+    if(!task1Done){task1Done=true;updateProgress();}
+  } else {
+    res.className='result-msg error';
+    const hints={'local playername':'имя должно быть строкой','= 100':'очки — число без кавычек','= true':'boolean без кавычек','{':'список должен быть в {}','alex':'"Alex" в кавычках','local score':'переменная score','local iswinner':'переменная isWinner','local prizes':'переменная prizes'};
+    const hintRu=missing.map(k=>hints[k]||k).join(', ');
+    res.textContent=lang==='ru'?`❌ Почти! Проверь: ${hintRu}`:`❌ Almost! Check: ${missing.join(', ')}`;
+  }
+}
+
+// Task 2 — write code
+const task2Keywords=['local','string','hero','{','print','true','boolean','number'];
+let task2Done=false;
+function checkTask2(){
+  const val=document.getElementById('task2-input').value.toLowerCase();
+  // flexible check: need local, some string with "hero", number 1, true/false, table {}, print
+  const checks=[
+    val.includes('local'),
+    val.includes('"hero"')||val.includes("'hero'"),
+    /local\s+\w+\s*=\s*1\b/.test(val),
+    val.includes('true')||val.includes('false'),
+    val.includes('{'),
+    val.includes('print')
+  ];
+  const missing=[];
+  if(!checks[0]) missing.push('local');
+  if(!checks[1]) missing.push('"Hero"');
+  if(!checks[2]) missing.push('level = 1');
+  if(!checks[3]) missing.push('true/false');
+  if(!checks[4]) missing.push('{}');
+  if(!checks[5]) missing.push('print()');
+  const res=document.getElementById('task2-result');
+  if(missing.length===0){
+    res.className='result-msg success';
+    res.dataset.ru='✅ Отлично! Персонаж создан правильно.';
+    res.dataset.en='✅ Great! Character created correctly.';
+    res.textContent=res.dataset[lang];
+    if(!task2Done){task2Done=true;updateProgress();}
+  } else {
+    res.className='result-msg error';
+    res.textContent=lang==='ru'?`❌ Почти! Не хватает: ${missing.join(', ')}`:`❌ Almost! Missing: ${missing.join(', ')}`;
+  }
+}
+
+// Quiz
+const quizDone=[false,false,false,false];
+function checkQuiz(i){
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  const res=document.getElementById(`q${i}-result`);
+  if(!selected){
+    res.textContent=lang==='ru'?'Выбери ответ!':'Select an answer!';
+    res.className='result-msg error';
+    return;
+  }
+  if(selected.dataset.correct==='true'){
+    res.dataset.ru='✅ Правильно!';
+    res.dataset.en='✅ Correct!';
+    res.textContent=res.dataset[lang];
+    res.className='result-msg success';
+    if(!quizDone[i]){quizDone[i]=true;updateProgress();}
+  } else {
+    res.dataset.ru='❌ Неверно, попробуй ещё раз.';
+    res.dataset.en='❌ Wrong, try again.';
+    res.textContent=res.dataset[lang];
+    res.className='result-msg error';
+  }
+}
+
+// Progress
+let completedCount=0;
+const TOTAL=6;
+function updateProgress(){
+  completedCount=[task1Done,task2Done,...quizDone].filter(Boolean).length;
+  const pct=(completedCount/TOTAL)*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  if(completedCount===TOTAL) revealSecret();
+}
+
+function revealSecret(){
+  document.getElementById('secret-word').style.filter='none';
+  document.getElementById('secret-hint').style.display='none';
+  triggerConfetti();
+}
+
+function triggerConfetti(){
+  const colors=['#e03c28','#00b4d8','#ffd700','#4caf50'];
+  for(let i=0;i<50;i++){
+    const el=document.createElement('div');
+    el.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}vw;width:8px;height:8px;background:${colors[i%4]};border-radius:2px;animation:fall ${1+Math.random()*2}s linear forwards;z-index:9999;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3000);
+  }
+}
+</script>
+</body>
+</html>
